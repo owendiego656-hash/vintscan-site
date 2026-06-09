@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Paiement confirme - VintScan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#00c9a7;--bg:#0b0f14;--surface:#131920;--border:#232f3e;--text:#e8edf2;--muted:#6b7a8d}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{background:var(--surface);border:1px solid var(--teal);border-radius:16px;padding:48px;text-align:center;max-width:480px;width:100%}
+.icon{font-size:4rem;margin-bottom:24px}
+h1{font-size:2rem;font-weight:800;margin-bottom:12px}
+p{font-family:'DM Mono',monospace;color:var(--muted);font-size:13px;line-height:1.7;margin-bottom:24px}
+.btn{padding:14px 28px;background:var(--teal);color:#000;border:none;border-radius:10px;font-family:'Syne',sans-serif;font-size:15px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="card">
+<div class="icon">🎉</div>
+<h1>Paiement confirme !</h1>
+<p>Bienvenue sur VintScan ! Ton abonnement est actif. Tu peux maintenant te connecter avec ton email pour acceder a ton bot.</p>
+<button class="btn" onclick="window.location.href='/'">Acceder a VintScan</button>
+</div>
+</body>
+</html>

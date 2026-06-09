@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>VintScan</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--teal:#00c9a7;--teal-dark:#00a187;--bg:#0b0f14;--surface:#131920;--surface2:#1a2330;--border:#232f3e;--text:#e8edf2;--muted:#6b7a8d}
+body{font-family:'Syne',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+nav{display:flex;align-items:center;justify-content:space-between;padding:20px 40px;border-bottom:1px solid var(--border)}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-logo img{width:40px;height:40px}
+.nav-logo span{font-size:1.4rem;font-weight:800;letter-spacing:-1px}
+.nav-logo span em{color:var(--teal);font-style:normal}
+.nav-btns{display:flex;gap:12px}
+.btn{padding:10px 20px;border-radius:8px;font-family:'Syne',sans-serif;font-size:14px;font-weight:700;cursor:pointer;border:none;transition:all 0.18s}
+.btn-outline{background:none;border:1px solid var(--border);color:var(--text)}
+.btn-outline:hover{border-color:var(--teal);color:var(--teal)}
+.btn-primary{background:var(--teal);color:#000}
+.btn-primary:hover{background:var(--teal-dark)}
+hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:80px 20px 60px}
+.hero-tag{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;color:var(--teal);text-transform:uppercase;border:1px solid var(--teal);padding:4px 12px;border-radius:2px;margin-bottom:24px;display:inline-block}
+.hero-title{font-size:clamp(2.5rem,7vw,5rem);font-weight:800;line-height:1.05;letter-spacing:-2px;margin-bottom:20px}
+.hero-title span{color:var(--teal)}
+.hero-sub{font-family:'DM Mono',monospace;color:var(--muted);font-size:15px;max-width:560px;line-height:1.7;margin-bottom:40px}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btn-lg{padding:16px 32px;font-size:16px;border-radius:12px}
+section{padding:80px 20px}
+.section-center{text-align:center}
+.section-tag{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;color:var(--teal);text-transform:uppercase;margin-bottom:16px}
+.section-title{font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:-1px;margin-bottom:16px}
+.section-sub{font-family:'DM Mono',monospace;color:var(--muted);font-size:14px;max-width:500px;margin:0 auto 48px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.feature-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:28px}
+.feature-icon{font-size:2rem;margin-bottom:16px}
+.feature-title{font-size:1.1rem;font-weight:700;margin-bottom:8px}
+.feature-desc{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);line-height:1.6}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;max-width:700px;margin:0 auto}
+.plan-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;text-align:center}
+.plan-card.featured{border-color:var(--teal);background:rgba(0,201,167,0.04)}
+.plan-name{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--teal);margin-bottom:12px}
+.plan-price{font-size:3rem;font-weight:800;letter-spacing:-2px;margin-bottom:4px}
+.plan-period{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:24px}
+.plan-features{list-style:none;margin-bottom:28px;text-align:left}
+.plan-features li{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border)}
+.plan-features li::before{content:"✓ ";color:var(--teal)}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;max-width:900px;margin:0 auto}
+.review-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px}
+.review-stars{color:var(--teal);font-size:1.2rem;margin-bottom:12px}
+.review-text{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px}
+.review-author{font-weight:700;font-size:14px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:100;align-items:center;justify-content:center}
+.modal.open{display:flex}
+.modal-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:420px;margin:20px}
+.modal-title{font-size:1.5rem;font-weight:800;margin-bottom:8px}
+.modal-sub{font-family:'DM Mono',monospace;font-size:12px;color:var(--muted);margin-bottom:24px}
+.modal-input{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Syne',sans-serif;font-size:15px;padding:14px 18px;outline:none;margin-bottom:12px}
+.modal-input:focus{border-color:var(--teal)}
+.modal-close{background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;float:right;margin-top:-20px}
+.tabs{display:flex;gap:8px;margin-bottom:20px}
+.tab{flex:1;padding:10px;background:var(--surface2);border:1px solid var(--border);border-radius:8px;color:var(--muted);font-family:'Syne',sans-serif;font-weight:700;cursor:pointer;font-size:13px}
+.tab.active{background:var(--teal);color:#000;border-color:var(--teal)}
+.error-msg{color:#ff5a5f;font-family:'DM Mono',monospace;font-size:12px;margin-bottom:12px;display:none}
+footer{text-align:center;padding:40px 20px;border-top:1px solid var(--border);font-family:'DM Mono',monospace;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="nav-logo">
+<img src="logo.png" alt="VintScan"/>
+<span>Vint<em>Scan</em></span>
+</div>
+<div class="nav-btns">
+<button class="btn btn-outline" onclick="openModal('login')">Se connecter</button>
+<button class="btn btn-primary" onclick="openModal('register')">S'abonner</button>
+</div>
+</nav>
+
+<hero>
+<div class="hero-tag">Analyse de marche Vinted</div>
+<h1 class="hero-title">Vends au<br/><span>bon prix</span><br/>sur Vinted</h1>
+<p class="hero-sub">Arrete de vendre en dessous du prix du marche. VintScan analyse les 20 derniers articles en quelques secondes et te donne le prix juste.</p>
+<div class="hero-btns">
+<button class="btn btn-primary btn-lg" onclick="openModal('register')">Commencer maintenant</button>
+<button class="btn btn-outline btn-lg" onclick="document.getElementById('plans').scrollIntoView({behavior:'smooth'})">Voir les offres</button>
+</div>
+</hero>
+
+<section class="section-center">
+<div class="section-tag">Fonctionnalites</div>
+<h2 class="section-title">Tout ce dont tu as besoin</h2>
+<p class="section-sub">Deux outils puissants pour dominer le marche Vinted</p>
+<div class="features">
+<div class="feature-card">
+<div class="feature-icon">📊</div>
+<div class="feature-title">VintScan V1 - Analyse</div>
+<div class="feature-desc">Entre ton article, son etat et sa taille. Obtiens instantanement le prix min, moyen et max des 20 derniers articles mis en vente. Indicateur de tendance hausse/baisse inclus.</div>
+</div>
+<div class="feature-card">
+<div class="feature-icon">📈</div>
+<div class="feature-title">VintScan V2 - Surveillance</div>
+<div class="feature-desc">Surveille le marche en temps reel toutes les 30 secondes. Courbe d evolution sur 24h, detection des nouveaux articles, alertes prix avec sonnerie.</div>
+</div>
+<div class="feature-card">
+<div class="feature-icon">⚡</div>
+<div class="feature-title">Rapide et precis</div>
+<div class="feature-desc">Sais-tu vraiment combien vaut ton article sur Vinted ? VintScan te donne le prix moyen en temps reel. Plus besoin de chercher pendant des heures.</div>
+</div>
+<div class="feature-card">
+<div class="feature-icon">🎯</div>
+<div class="feature-title">Filtres avances</div>
+<div class="feature-desc">Filtre par etat du produit, taille et marque. Les meilleurs vendeurs Vinted ont un avantage sur toi : ils connaissent le marche. Maintenant toi aussi.</div>
+</div>
+</div>
+</section>
+
+<section class="section-center" id="plans">
+<div class="section-tag">Abonnements</div>
+<h2 class="section-title">Choisir ton offre</h2>
+<p class="section-sub">Sans engagement, annule quand tu veux</p>
+<div class="plans">
+<div class="plan-card">
+<div class="plan-name">VintScan V1</div>
+<div class="plan-price">10€</div>
+<div class="plan-period">par mois</div>
+<ul class="plan-features">
+<li>Analyse de marche instantanee</li>
+<li>Prix min, moyen, max</li>
+<li>Filtre par etat et taille</li>
+<li>Indicateur hausse/baisse</li>
+<li>Historique des recherches</li>
+</ul>
+<button class="btn btn-primary" style="width:100%" onclick="subscribe('v1')">Choisir V1</button>
+</div>
+<div class="plan-card featured">
+<div class="plan-name">VintScan V2</div>
+<div class="plan-price">15€</div>
+<div class="plan-period">par mois</div>
+<ul class="plan-features">
+<li>Tout le V1 inclus</li>
+<li>Surveillance en temps reel</li>
+<li>Courbe 24h</li>
+<li>Detection nouveaux articles</li>
+<li>Alertes prix + sonnerie</li>
+</ul>
+<button class="btn btn-primary" style="width:100%" onclick="subscribe('v2')">Choisir V2</button>
+</div>
+</div>
+</section>
+
+<section class="section-center">
+<div class="section-tag">Avis clients</div>
+<h2 class="section-title">Ils nous font confiance</h2>
+<div class="reviews">
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Depuis que j utilise VintScan mes articles se vendent beaucoup plus vite. Je sais exactement a quel prix me positionner.</div>
+<div class="review-author">Sophie M.</div>
+</div>
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">La surveillance en temps reel est incroyable. J ai vu le prix baisser et j ai ajuste mon annonce immediatement.</div>
+<div class="review-author">Thomas K.</div>
+</div>
+<div class="review-card">
+<div class="review-stars">★★★★★</div>
+<div class="review-text">Simple, rapide et efficace. Je gagne facilement 20% de plus sur chaque vente grace aux prix du marche.</div>
+<div class="review-author">Laura B.</div>
+</div>
+</div>
+</section>
+
+<footer>
+<p>VintScan 2026 - Analyse du marche Vinted en temps reel</p>
+</footer>
+
+<div class="modal" id="modal">
+<div class="modal-card">
+<button class="modal-close" onclick="closeModal()">✕</button>
+<div id="modal-login">
+<h2 class="modal-title">Se connecter</h2>
+<p class="modal-sub">Acces a ton espace VintScan</p>
+<div class="error-msg" id="login-error">Email ou compte non trouve</div>
+<input type="email" class="modal-input" id="login-email" placeholder="ton@email.com"/>
+<button class="btn btn-primary" style="width:100%" onclick="login()">Se connecter</button>
+<p style="text-align:center;margin-top:16px;font-family:'DM Mono',monospace;font-size:12px;color:#6b7a8d">Pas encore abonne ? <a href="#" style="color:#00c9a7" onclick="switchModal('register')">S abonner</a></p>
+</div>
+<div id="modal-register" style="display:none">
+<h2 class="modal-title">S abonner</h2>
+<p class="modal-sub">Choisis ton offre et commence maintenant</p>
+<div class="tabs">
+<button class="tab active" id="tab-v1" onclick="selectPlan('v1')">V1 - 10€/mois</button>
+<button class="tab" id="tab-v2" onclick="selectPlan('v2')">V2 - 15€/mois</button>
+</div>
+<input type="email" class="modal-input" id="register-email" placeholder="ton@email.com"/>
+<button class="btn btn-primary" style="width:100%" onclick="checkout()">Payer et s abonner</button>
+<p style="text-align:center;margin-top:16px;font-family:'DM Mono',monospace;font-size:12px;color:#6b7a8d">Deja abonne ? <a href="#" style="color:#00c9a7" onclick="switchModal('login')">Se connecter</a></p>
+</div>
+</div>
+</div>
+
+<script>
+var selectedPlan='v1';
+
+function openModal(type){
+document.getElementById('modal').classList.add('open');
+if(type==='login'){document.getElementById('modal-login').style.display='block';document.getElementById('modal-register').style.display='none';}
+else{document.getElementById('modal-login').style.display='none';document.getElementById('modal-register').style.display='block';}
+}
+
+function closeModal(){document.getElementById('modal').classList.remove('open');}
+
+function switchModal(type){
+if(type==='login'){document.getElementById('modal-login').style.display='block';document.getElementById('modal-register').style.display='none';}
+else{document.getElementById('modal-login').style.display='none';document.getElementById('modal-register').style.display='block';}
+}
+
+function selectPlan(plan){
+selectedPlan=plan;
+document.getElementById('tab-v1').classList.toggle('active',plan==='v1');
+document.getElementById('tab-v2').classList.toggle('active',plan==='v2');
+}
+
+function subscribe(plan){
+selectedPlan=plan;
+openModal('register');
+selectPlan(plan);
+}
+
+async function checkout(){
+var email=document.getElementById('register-email').value.trim();
+if(!email){alert('Entre ton email');return;}
+var res=await fetch('/create-subscription',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,plan:selectedPlan})});
+var data=await res.json();
+if(data.url){window.location.href=data.url;}
+else{alert('Erreur: '+data.error);}
+}
+
+async function login(){
+var email=document.getElementById('login-email').value.trim();
+if(!email){return;}
+var res=await fetch('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email})});
+var data=await res.json();
+if(data.success){
+if(data.plan==='v1'){window.location.href='http://127.0.0.1:5000';}
+else{window.location.href='http://127.0.0.1:5001';}
+}else{
+document.getElementById('login-error').style.display='block';
+}
+}
+</script>
+</body>
+</html>
