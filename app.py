@@ -9,8 +9,8 @@ app.secret_key = "vintscan_secret_key_2024"
 CORS(app)
 
 stripe.api_key = "TA_CLE_SECRETE"
-STRIPE_PUBLIC_KEY = "	
-pk_test_51TgQXCIU9GaUakyjaPIP1xqtnhfCWNyfmxshUWfw4fIQyGXxUvRadXHupn9lecnksYbwiAP0KBKHXEs4WJf6ywEB0050fXlGtW"
+pk_test_51TgQXCIU9GaUaky... = "	
+
 
 price_1TgShuIU9GaUakyjjfj1biRt = "price_1TgShuIU9GaUakyjjfj1biRt"
 price_1TgSjJIU9GaUakyjQ8KX3wb = "price_1TgSjJIU9GaUakyjQ8KX3wb"
@@ -35,7 +35,7 @@ def index():
 
 @app.route("/get-public-key")
 def get_public_key():
-    return jsonify({"key": STRIPE_PUBLIC_KEY})
+    return jsonify({"key": pk_test_51TgQXCIU9GaUaky...})
 
 @app.route("/create-subscription", methods=["POST"])
 def create_subscription():
