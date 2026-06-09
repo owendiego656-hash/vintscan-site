@@ -9,7 +9,7 @@ app.secret_key = "vintscan_secret_key_2024"
 CORS(app)
 
 stripe.api_key = "TA_CLE_SECRETE"
-pk_test_51TgQXCIU9GaUaky... = "	
+STRIPE_PUBLIC_KEY = "pk_test_51TgQXCIU9GaUakyjaPIP1xqtnhfCWNyfmxshUWfw4fIQyGXxUvRadXHupn9lecnksYbwiAP0KBKHXEs4WJf6ywEB0050fXlGtW"
 
 
 price_1TgShuIU9GaUakyjjfj1biRt = "price_1TgShuIU9GaUakyjjfj1biRt"
