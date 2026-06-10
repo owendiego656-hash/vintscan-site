@@ -35,7 +35,8 @@ def index():
 
 @app.route("/get-public-key")
 def get_public_key():
-    return jsonify({"key": pk_test_51TgQXCIU9GaUaky...})
+  return jsonify({"key": STRIPE_PUBLIC_KEY})
+ 
 
 @app.route("/create-subscription", methods=["POST"])
 def create_subscription():
