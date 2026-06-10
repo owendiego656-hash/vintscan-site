@@ -8,7 +8,7 @@ app = Flask(__name__, static_folder=".")
 app.secret_key = "vintscan_secret_key_2024"
 CORS(app)
 
-stripe.api_key = "TA_CLE_SECRETE"
+stripe.api_key = "TA_sk_test_51TgQXCIU9GaUakyjjvhWOscxA0gUFQ5e4SVSzjYeK5IyVg38cjgwePFrseKS1FaSIFV70TcVR7l5pba0WDrjkasK00qTOIwjIV"
 STRIPE_PUBLIC_KEY = "pk_test_51TgQXCIU9GaUakyjaPIP1xqtnhfCWNyfmxshUWfw4fIQyGXxUvRadXHupn9lecnksYbwiAP0KBKHXEs4WJf6ywEB0050fXlGtW"
 
 
